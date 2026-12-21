@@ -162,8 +162,24 @@ code, pre { font-family: var(--font-mono); }
 }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.brand-title-row { display: inline-flex; align-items: center; gap: 6px; }
 .brand-text strong { font-size: 15px; letter-spacing: -0.02em; }
 .brand-sub { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); }
+
+.version-badge {
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+}
+
+.footer-version { color: var(--text-muted); }
+.footer-version:hover { color: var(--accent); }
 
 .nav-tabs {
   display: flex;

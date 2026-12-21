@@ -66,6 +66,8 @@ import {
 
 const store = createStore();
 const THEME_KEY = "projects.portal.theme";
+const APP_VERSION = "0.1.0";
+store.version = APP_VERSION;
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -138,7 +140,16 @@ async function loadAllData({ fromGitHubApi = false } = {}) {
   banner.classList.remove("hidden");
 
   try {
-    const authConfig = await fetchJson("./data/auth-config.json").catch(() => null);
+    const [authConfig, versionText] = await Promise.all([
+      fetchJson("./data/auth-config.json").catch(() => null),
+      fetch(`./VERSION?t=${Date.now()}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.text() : ""))
+        .catch(() => ""),
+    ]);
+    const cleanVersion = versionText.trim().replace(/^v/i, "");
+    if (cleanVersion && /^\d+\.\d+\.\d+([-.+][A-Za-z0-9.]+)?$/.test(cleanVersion)) {
+      store.version = cleanVersion;
+    }
     if (authConfig) {
       store.authConfig = authConfig;
       if (authConfig.repo?.owner) store.repo.owner = authConfig.repo.owner;
@@ -198,6 +209,14 @@ async function loadAllData({ fromGitHubApi = false } = {}) {
 
 /* ---------- Header & Staging Bar ---------- */
 function renderChrome() {
+  const versionLabel = `v${store.version || APP_VERSION}`;
+  const versionBadge = $("#appVersionBadge");
+  if (versionBadge) versionBadge.textContent = versionLabel;
+  const footerVersion = $("#footerVersionLink");
+  if (footerVersion) {
+    footerVersion.textContent = versionLabel;
+    footerVersion.href = `https://github.com/${store.repo.owner}/${store.repo.name}/releases/tag/${versionLabel}`;
+  }
   $("#repoBadge").textContent = `${store.repo.owner}/${store.repo.name}`;
   const metrics = getLiveMetrics(store);
   $("#navProjectsCount").textContent = String(metrics.totals.projects);
@@ -1929,6 +1948,7 @@ function openSettingsModal() {
         <div class="card" style="padding:14px">
           <h3 class="card-title" style="margin-bottom:8px">Connected Repository</h3>
           <div style="font-size:12.5px;display:flex;flex-direction:column;gap:5px">
+            <span><strong>Version:</strong> <a class="mono" href="https://github.com/${escapeHtml(store.repo.owner)}/${escapeHtml(store.repo.name)}/releases/tag/v${escapeHtml(store.version || APP_VERSION)}" target="_blank" rel="noopener">v${escapeHtml(store.version || APP_VERSION)}</a></span>
             <span><strong>Repo:</strong> <code class="mono">${escapeHtml(store.repo.owner)}/${escapeHtml(store.repo.name)}</code></span>
             <span><strong>Branch:</strong> <code class="mono">${escapeHtml(store.repo.branch)}</code></span>
             <span><strong>Auth Mode:</strong> <code class="mono">${escapeHtml(auth.mode || "pat-with-optional-secret-gate")}</code></span>
