@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-21T17:20:57Z",
+  "totals": {
+    "projects": 7,
+    "public": 6,
+    "internal": 1,
+    "active": 4,
+    "planning": 1,
+    "paused": 1,
+    "completed": 1,
+    "archived": 0
+  },
+  "progress": {
+    "averagePct": 68,
+    "activeAveragePct": 63,
+    "completionRatePct": 14,
+    "healthScore": 62
+  },
+  "milestones": {
+    "total": 23,
+    "done": 15,
+    "remaining": 8,
+    "completionRatePct": 65,
+    "overdue": 2,
+    "dueSoon": 0
+  },
+  "operations": {
+    "staleProjects": 2,
+    "totalStars": 1,
+    "totalOpenIssues": 15,
+    "weeklyHours": 17.5,
+    "updatesTotal": 7,
+    "updatesLast30Days": 5
+  },
+  "adrs": {
+    "total": 5,
+    "byStatus": {
+      "accepted": 5,
+      "proposed": 0,
+      "deprecated": 0,
+      "superseded": 0,
+      "rejected": 0
+    }
+  },
+  "agent": {
+    "totalRuns": 2,
+    "pendingProposals": 8,
+    "criticalProposals": 1
+  },
+  "breakdowns": {
+    "byStatus": {
+      "planning": 1,
+      "active": 4,
+      "paused": 1,
+      "completed": 1,
+      "archived": 0
+    },
+    "byHealth": {
+      "on-track": 5,
+      "at-risk": 1,
+      "blocked": 1
+    },
+    "byPriority": {
+      "P0": 1,
+      "P1": 3,
+      "P2": 2,
+      "P3": 1
+    },
+    "byCategory": {
+      "Platform": 2,
+      "AI & Automation": 1,
+      "Documentation": 1,
+      "Education": 1,
+      "Hardware": 1,
+      "Infrastructure": 1
+    },
+    "topTags": [
+      {
+        "tag": "github-actions",
+        "count": 2
+      },
+      {
+        "tag": "markdown",
+        "count": 2
+      },
+      {
+        "tag": "github-pages",
+        "count": 1
+      },
+      {
+        "tag": "agentic",
+        "count": 1
+      },
+      {
+        "tag": "adr",
+        "count": 1
+      },
+      {
+        "tag": "vanilla-js",
+        "count": 1
+      },
+      {
+        "tag": "ci-cd",
+        "count": 1
+      },
+      {
+        "tag": "reusable-workflow",
+        "count": 1
+      },
+      {
+        "tag": "monitoring",
+        "count": 1
+      },
+      {
+        "tag": "esp32",
+        "count": 1
+      },
+      {
+        "tag": "micropython",
+        "count": 1
+      },
+      {
+        "tag": "telemetry",
+        "count": 1
+      }
+    ]
+  }
+}

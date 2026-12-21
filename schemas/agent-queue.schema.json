@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kreier.github.io/projects/schemas/agent-queue.schema.json",
+  "title": "Agentic Triage Queue",
+  "type": "object",
+  "required": ["version", "lastRunAt", "runs", "proposals"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "lastRunAt": { "type": "string" },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "agent", "trigger", "startedAt", "status", "summary"],
+        "properties": {
+          "id": { "type": "string" },
+          "agent": { "type": "string" },
+          "trigger": { "type": "string" },
+          "startedAt": { "type": "string" },
+          "status": { "enum": ["completed", "failed", "pending"] },
+          "summary": { "type": "string" },
+          "findingsCount": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "severity", "title", "rationale", "status", "createdAt"],
+        "properties": {
+          "id": { "type": "string" },
+          "projectId": { "type": ["string", "null"] },
+          "type": { "enum": ["status-update", "health-alert", "adr-needed", "milestone-risk", "metadata-gap", "cleanup"] },
+          "severity": { "enum": ["info", "warning", "critical"] },
+          "title": { "type": "string" },
+          "rationale": { "type": "string" },
+          "suggestedAction": { "type": "object" },
+          "status": { "enum": ["pending", "approved", "dismissed"] },
+          "createdAt": { "type": "string" },
+          "resolvedAt": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

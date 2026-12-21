@@ -1,0 +1,101 @@
+name: Sync Auth Config from Secrets
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-auth-config.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-auth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Derive public non-secret PBKDF2 verifier from repository secrets
+        env:
+          ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
+          ADMIN_PASSCODE: ${{ secrets.ADMIN_PASSCODE }}
+          ADMIN_PASSWORD_HASH: ${{ secrets.ADMIN_PASSWORD_HASH }}
+          AUTH_PROXY_URL: ${{ secrets.AUTH_PROXY_URL }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, secrets
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          out_path = Path("data/auth-config.json")
+          iterations = 210_000
+          owner = os.environ.get("REPO_OWNER") or "kreier"
+          repo_name = os.environ.get("REPO_NAME") or "projects"
+          admin_user = (os.environ.get("ADMIN_USERNAME") or owner).strip()
+          passcode = os.environ.get("ADMIN_PASSCODE") or ""
+          prehash = (os.environ.get("ADMIN_PASSWORD_HASH") or "").strip()
+          proxy_url = (os.environ.get("AUTH_PROXY_URL") or "").strip() or None
+
+          passcode_hash = None
+          passcode_salt = None
+          passcode_configured = False
+          mode = "pat-with-optional-secret-gate"
+
+          if passcode:
+              salt = secrets.token_bytes(16)
+              dk = hashlib.pbkdf2_hmac("sha256", passcode.encode("utf-8"), salt, iterations)
+              passcode_salt = base64.b64encode(salt).decode("ascii")
+              passcode_hash = dk.hex()
+              passcode_configured = True
+              mode = "repo-secret-gate-plus-pat"
+          elif prehash:
+              # Expects format "salt_b64:hex_digest" or plain SHA-256 hex digest (re-wrapped with salt)
+              if ":" in prehash:
+                  passcode_salt, passcode_hash = prehash.split(":", 1)
+              else:
+                  passcode_salt = None
+                  passcode_hash = prehash.lower()
+              passcode_configured = True
+              mode = "repo-secret-gate-plus-pat"
+
+          if proxy_url:
+              mode = "auth-broker"
+
+          payload = {
+              "version": 1,
+              "repo": {"owner": owner, "name": repo_name, "branch": "main"},
+              "auth": {
+                  "adminUsername": admin_user,
+                  "mode": mode,
+                  "passcodeConfigured": passcode_configured,
+                  "passcodeHash": passcode_hash,
+                  "passcodeSalt": passcode_salt,
+                  "iterations": iterations,
+                  "proxyUrl": proxy_url,
+                  "agentDispatchWorkflow": "agent-triage.yml",
+                  "authSyncWorkflow": "sync-auth-config.yml",
+              },
+              "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+          }
+          out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+          print(f"Updated data/auth-config.json (mode={mode}, passcodeConfigured={passcode_configured})")
+          PY
+
+      - name: Commit updated auth-config.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data/auth-config.json; then
+            echo "No changes to auth-config.json"
+          else
+            git add data/auth-config.json
+            git commit -m "chore(auth): sync public auth verifier from repository secrets"
+            git push
+          fi

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kreier.github.io/projects/schemas/projects.schema.json",
+  "title": "Projects Registry",
+  "type": "object",
+  "required": ["version", "updatedAt", "projects"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "summary", "status", "health", "priority", "category", "progress", "owner", "createdAt", "updatedAt"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+          "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "status": { "enum": ["planning", "active", "paused", "completed", "archived"] },
+          "health": { "enum": ["on-track", "at-risk", "blocked"] },
+          "priority": { "enum": ["P0", "P1", "P2", "P3"] },
+          "category": { "type": "string", "minLength": 1 },
+          "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+          "visibility": { "enum": ["public", "internal"] },
+          "owner": { "type": "string", "minLength": 1 },
+          "repo": { "type": ["string", "null"] },
+          "url": { "type": ["string", "null"] },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "createdAt": { "type": "string" },
+          "updatedAt": { "type": "string" },
+          "targetDate": { "type": ["string", "null"] },
+          "adrIds": { "type": "array", "items": { "type": "string" } },
+          "milestones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "title", "done"],
+              "properties": {
+                "id": { "type": "string" },
+                "title": { "type": "string" },
+                "dueDate": { "type": ["string", "null"] },
+                "done": { "type": "boolean" }
+              }
+            }
+          },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "stars": { "type": "integer", "minimum": 0 },
+              "openIssues": { "type": "integer", "minimum": 0 },
+              "weeklyHours": { "type": "number", "minimum": 0 },
+              "budgetUsedPct": { "type": "integer", "minimum": 0, "maximum": 100 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "lastRunAt": "2026-12-21T17:20:57Z",
+  "runs": [
+    {
+      "id": "run-20261221172057",
+      "agent": "deterministic-auditor-v1",
+      "trigger": "manual-script",
+      "startedAt": "2026-12-21T17:20:57Z",
+      "status": "completed",
+      "summary": "Audited 7 projects and 5 ADRs. Active findings: 8.",
+      "findingsCount": 8
+    },
+    {
+      "id": "run-bootstrap-001",
+      "agent": "deterministic-auditor-v1",
+      "trigger": "bootstrap",
+      "startedAt": "2026-12-22T00:15:00Z",
+      "status": "completed",
+      "summary": "Audited 7 projects, 5 ADRs, and 23 milestones. Found 4 actionable recommendations.",
+      "findingsCount": 4
+    }
+  ],
+  "proposals": [
+    {
+      "id": "prop-overdue-76122d21",
+      "projectId": "embedded-lab",
+      "type": "milestone-risk",
+      "severity": "critical",
+      "title": "1 overdue milestone(s) on Embedded & Microcontroller Lab",
+      "rationale": "Pending past due date: Calibration benchmark report. Re-baseline target dates or mark health as at-risk.",
+      "suggestedAction": {
+        "kind": "update-project",
+        "projectId": "embedded-lab",
+        "patch": {
+          "health": "at-risk"
+        },
+        "note": "Flagged 1 overdue milestone(s)."
+      },
+      "status": "pending",
+      "createdAt": "2026-12-21T17:20:57Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "prop-overdue-35d0bb1c",
+      "projectId": "legacy-wiki-migration",
+      "type": "milestone-risk",
+      "severity": "warning",
+      "title": "1 overdue milestone(s) on Legacy Notes & Wiki Migration",
+      "rationale": "Pending past due date: Convert HTML exports to Markdown. Re-baseline target dates or mark health as at-risk.",
+      "suggestedAction": {
+        "kind": "update-project",
+        "projectId": "legacy-wiki-migration",
+        "patch": {
+          "health": "at-risk"
+        },
+        "note": "Flagged 1 overdue milestone(s)."
+      },
+      "status": "pending",
+      "createdAt": "2026-12-21T17:20:57Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "prop-stale-76122d21",
+      "projectId": "embedded-lab",
+      "type": "status-update",
+      "severity": "warning",
+      "title": "Refresh stale project: Embedded & Microcontroller Lab",
+      "rationale": "Last updated 37 days ago (threshold: 30 days). Consider posting a progress update or pausing.",
+      "suggestedAction": {
+        "kind": "update-project",
+        "projectId": "embedded-lab",
+        "patch": {
+          "status": "active"
+        },
+        "note": "Reviewed by agent audit after 37 days without updates."
+      },
+      "status": "pending",
+      "createdAt": "2026-12-21T17:20:57Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "prop-adr-76122d21",
+      "projectId": "embedded-lab",
+      "type": "adr-needed",
+      "severity": "info",
+      "title": "Draft architecture decision record for Embedded & Microcontroller Lab",
+      "rationale": "P1 project has no linked ADR in docs/adr/. Capturing key constraints protects long-term maintainability.",
+      "suggestedAction": {
+        "kind": "draft-adr",
+        "projectId": "embedded-lab",
+        "title": "Architecture Baseline for Embedded & Microcontroller Lab"
+      },
+      "status": "pending",
+      "createdAt": "2026-12-21T17:20:57Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "prop-repo-693f8d9d",
+      "projectId": "agent-workflows",
+      "type": "metadata-gap",
+      "severity": "info",
+      "title": "Link source repository for Autonomous Repo Maintenance",
+      "rationale": "Public project has no GitHub repository slug set, so live stars/issue sync cannot run for it.",
+      "suggestedAction": {
+        "kind": "edit-project",
+        "projectId": "agent-workflows"
+      },
+      "status": "pending",
+      "createdAt": "2026-12-21T17:20:57Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "prop-repo-76122d21",
+      "projectId": "embedded-lab",
+      "type": "metadata-gap",
+      "severity": "info",
+      "title": "Link source repository for Embedded & Microcontroller Lab",
+      "rationale": "Public project has no GitHub repository slug set, so live stars/issue sync cannot run for it.",
+      "suggestedAction": {
+        "kind": "edit-project",
+        "projectId": "embedded-lab"
+      },
+      "status": "pending",
+      "createdAt": "2026-12-21T17:20:57Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "prop-repo-fb0a0a89",
+      "projectId": "open-curriculum",
+      "type": "metadata-gap",
+      "severity": "info",
+      "title": "Link source repository for Open CS & Robotics Curriculum",
+      "rationale": "Public project has no GitHub repository slug set, so live stars/issue sync cannot run for it.",
+      "suggestedAction": {
+        "kind": "edit-project",
+        "projectId": "open-curriculum"
+      },
+      "status": "pending",
+      "createdAt": "2026-12-21T17:20:57Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "prop-stale-35d0bb1c",
+      "projectId": "legacy-wiki-migration",
+      "type": "status-update",
+      "severity": "info",
+      "title": "Refresh stale project: Legacy Notes & Wiki Migration",
+      "rationale": "Last updated 84 days ago (threshold: 30 days). Consider posting a progress update or pausing.",
+      "suggestedAction": {
+        "kind": "update-project",
+        "projectId": "legacy-wiki-migration",
+        "patch": {
+          "status": "paused"
+        },
+        "note": "Reviewed by agent audit after 84 days without updates."
+      },
+      "status": "pending",
+      "createdAt": "2026-12-21T17:20:57Z",
+      "resolvedAt": null
+    }
+  ]
+}

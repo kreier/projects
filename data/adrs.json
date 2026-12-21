@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-21T17:20:57Z",
+  "counts": {
+    "total": 5,
+    "accepted": 5,
+    "proposed": 0,
+    "deprecated": 0,
+    "superseded": 0,
+    "rejected": 0
+  },
+  "adrs": [
+    {
+      "id": "0005",
+      "slug": "0005-metrics-computation-and-public-dashboard",
+      "path": "docs/adr/0005-metrics-computation-and-public-dashboard.md",
+      "title": "Metrics Computation and Public Dashboard",
+      "status": "accepted",
+      "date": "2026-12-22",
+      "deciders": "kreier",
+      "projects": [
+        "projects-portal"
+      ],
+      "supersedes": null,
+      "content": "# ADR-0005: Metrics Computation and Public Dashboard\n\n- **Status:** accepted\n- **Date:** 2026-12-22\n- **Deciders:** kreier\n- **Projects:** projects-portal\n- **Supersedes:** none\n\n## Context and Problem Statement\n\nThe primary public-facing purpose of `kreier/projects` is to give visitors a crisp overview of how many projects are managed and key health/velocity metrics, while also letting maintainers inspect live impact immediately as they stage edits before committing.\n\n## Decision Drivers\n\n- Fast initial dashboard paint from a single pre-computed snapshot (`data/metrics.json`).\n- Identical metric definitions across CI (Python) and live browser previews (JavaScript).\n- Clear separation between public overview metrics and internal-only project metadata.\n- Meaningful operational KPIs beyond raw project counts.\n\n## Considered Options\n\n1. **Dual-compute metrics contract:** `scripts/compute_metrics.py` writes `data/metrics.json` in CI, and `js/metrics.js` recomputes the exact same schema in-memory whenever local edits are staged or sandboxed.\n2. **CI-only metrics:** UI cannot reflect pending/sandbox edits until committed and rebuilt.\n3. **Browser-only metrics:** External consumers and README badges cannot read a static `data/metrics.json` API endpoint.\n\n## Decision Outcome\n\nChosen option: **Dual-compute metrics contract**. Both implementations compute portfolio counts (total, by status, by health, by priority, by category), average and weighted progress, milestone completion rate, overdue & due-soon milestone counts, stale project count (>30 days without update), weekly effort hours, open issues, tag frequencies, ADR counts by status, agent queue summary, and a composite portfolio health score (0\u2013100).\n\n### Positive Consequences\n\n- `data/metrics.json` doubles as a lightweight static public JSON API for other tools (e.g., `kreier/status-api`).\n- Instant feedback in the KPI strip and charts when adjusting sliders, milestones, or statuses.\n- CI (`scripts/validate_data.py`) verifies metric freshness and schema integrity on every push and PR.\n\n### Negative Consequences\n\n- Metric formulas must be maintained in both Python and JavaScript; mitigated by keeping the formula concise, documented here, and verified during CI checks.\n\n## Links\n\n- `scripts/compute_metrics.py`\n- `js/metrics.js`\n- `data/metrics.json`\n"
+    },
+    {
+      "id": "0004",
+      "slug": "0004-agentic-workflow-and-human-in-the-loop-automation",
+      "path": "docs/adr/0004-agentic-workflow-and-human-in-the-loop-automation.md",
+      "title": "Agentic Workflow and Human-in-the-Loop Automation",
+      "status": "accepted",
+      "date": "2026-12-22",
+      "deciders": "kreier",
+      "projects": [
+        "projects-portal",
+        "agent-workflows"
+      ],
+      "supersedes": null,
+      "content": "# ADR-0004: Agentic Workflow and Human-in-the-Loop Automation\n\n- **Status:** accepted\n- **Date:** 2026-12-22\n- **Deciders:** kreier\n- **Projects:** projects-portal, agent-workflows\n- **Supersedes:** none\n\n## Context and Problem Statement\n\nPortfolio hygiene degrades quickly when stale projects, overdue milestones, missing ADRs, and inconsistent summaries are left to manual checks. At the same time, autonomous agents must not silently rewrite project statuses, close milestones, or push unreviewed changes to `main`.\n\n## Decision Drivers\n\n- Automate repetitive triage, risk detection, metrics refresh, and ADR drafting.\n- Work out of the box with zero mandatory LLM API costs or external keys.\n- Allow optional LLM enhancement via repository secrets (`GEMINI_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY`) or browser BYOK.\n- Enforce human-in-the-loop approval with clear diffs before persisting agent mutations.\n\n## Considered Options\n\n1. **Dual-layer deterministic + optional LLM agentic architecture** with an in-app Agent Copilot (generating reviewable JSON patch proposals and MADR drafts) and a CI Triage Agent (`.github/workflows/agent-triage.yml` running `scripts/agent_audit.py`).\n2. **Fully autonomous agent committing directly to `main` on a cron schedule.** Rejected due to risk of hallucinated or unwanted state transitions.\n3. **Manual-only UI with no automation.** Rejected because it misses the core goal of proactive portfolio management.\n\n## Decision Outcome\n\nChosen option: **Dual-layer deterministic + optional LLM agentic architecture**. The deterministic auditor checks freshness (>30 days stale), overdue milestones, blocked/at-risk health mismatches, missing ADRs on P0/P1 projects, and metadata gaps. In the browser, the Agent Console parses natural-language commands into **staged proposal cards** containing rationale and diffs. Users approve, stage, commit, open as PR, or dismiss each proposal explicitly.\n\n### Positive Consequences\n\n- Zero-cost, reproducible portfolio audits run in CI and offline in the browser.\n- Every automated change is explainable, reversible, and gated by human approval.\n- `AGENTS.md` gives external coding agents clear contracts for schemas, ADRs, and commit conventions.\n- Triggering `.github/workflows/agent-triage.yml` directly from the UI via `workflow_dispatch` closes the loop between GitHub Pages and GitHub Actions.\n\n### Negative Consequences\n\n- Deterministic NLP command parsing handles structured intents rather than arbitrary open-ended reasoning; mitigated with guided prompt chips and optional BYOK LLM endpoint configuration.\n\n## Links\n\n- `AGENTS.md`\n- `js/agent.js`\n- `scripts/agent_audit.py`\n- `.github/workflows/agent-triage.yml`\n- `data/agent-queue.json`\n"
+    },
+    {
+      "id": "0003",
+      "slug": "0003-git-as-database-and-optimistic-concurrency",
+      "path": "docs/adr/0003-git-as-database-and-optimistic-concurrency.md",
+      "title": "Git as Database and Optimistic Concurrency",
+      "status": "accepted",
+      "date": "2026-12-22",
+      "deciders": "kreier",
+      "projects": [
+        "projects-portal"
+      ],
+      "supersedes": null,
+      "content": "# ADR-0003: Git as Database and Optimistic Concurrency\n\n- **Status:** accepted\n- **Date:** 2026-12-22\n- **Deciders:** kreier\n- **Projects:** projects-portal\n- **Supersedes:** none\n\n## Context and Problem Statement\n\nRather than operating an external database, this repository stores project records, activity updates, ADRs, computed metrics, and agent triage queues as versioned files in Git. Edits can come from the GitHub Pages UI, local editors, scheduled GitHub Actions, or autonomous agents. Concurrent updates must not silently overwrite each other.\n\n## Decision Drivers\n\n- Full audit trail with Git commit history, blame, and pull requests.\n- No database hosting costs or backup infrastructure.\n- Safe handling of concurrent changes between browser edits and CI workflows.\n- Support both fast direct commits (owner workflow) and reviewable PR workflows (agentic/collaborative workflow).\n\n## Considered Options\n\n1. **GitHub REST Contents API with SHA optimistic concurrency + optional Branch/PR mode** over structured JSON files (`data/*.json`) and MADR Markdown files (`docs/adr/*.md`).\n2. **External hosted database (Supabase / Firebase / SQLite-on-server)** with Git only holding exports.\n3. **GitHub Issues as the sole project store** without structured repository files.\n\n## Decision Outcome\n\nChosen option: **GitHub REST Contents API with SHA optimistic concurrency + optional Branch/PR mode**, treating `data/projects.json`, `data/updates.json`, and `docs/adr/*.md` as canonical sources of truth, with `data/metrics.json` and `data/adrs.json` kept in sync by both the browser client and CI scripts.\n\n### Positive Consequences\n\n- Every mutation carries the previously fetched blob `sha`; if `main` moved, GitHub returns HTTP 409 Conflict instead of clobbering changes.\n- Users can choose **Commit to `main`** for fast updates or **Create Branch & Open PR** for reviewable batches.\n- Repository uses SHA-256 Git object format, and the GitHub REST Contents API abstracts object hashing cleanly without requiring local git CLI execution in the browser.\n- Changes trigger `.github/workflows/validate-data.yml` and `.github/workflows/pages.yml` automatically.\n\n### Negative Consequences\n\n- Multi-file edits via Contents API issue one commit per file unless using the Git Data API (trees/commits/refs) or PR branches; mitigated by grouping updates cleanly onto a single branch when PR mode is selected and keeping file counts small per save.\n- Base64 encoding in browsers must handle UTF-8 cleanly; mitigated with `TextEncoder`/`TextDecoder` helpers in `js/github.js`.\n\n## Links\n\n- `js/github.js`\n- `schemas/projects.schema.json`\n- `.github/workflows/validate-data.yml`\n"
+    },
+    {
+      "id": "0002",
+      "slug": "0002-repository-secrets-and-authentication-model",
+      "path": "docs/adr/0002-repository-secrets-and-authentication-model.md",
+      "title": "Repository Secrets and Authentication Model",
+      "status": "accepted",
+      "date": "2026-12-22",
+      "deciders": "kreier",
+      "projects": [
+        "projects-portal"
+      ],
+      "supersedes": null,
+      "content": "# ADR-0002: Repository Secrets and Authentication Model\n\n- **Status:** accepted\n- **Date:** 2026-12-22\n- **Deciders:** kreier\n- **Projects:** projects-portal\n- **Supersedes:** none\n\n## Context and Problem Statement\n\nThe project management website must allow its owner to log in and commit project updates, status logs, and ADRs directly from GitHub Pages, with login organized around GitHub repository secrets. However, GitHub Pages serves static files publicly to any browser on the internet: **a raw repository secret or long-lived write token must never be compiled into static JavaScript, HTML, or JSON**, because any visitor can extract it via View Source or DevTools.\n\n## Decision Drivers\n\n- Never expose plaintext secrets, passwords, or GitHub write tokens in public artifacts.\n- Support organizing admin identity and login policy via GitHub repository secrets.\n- Enable real authenticated commits to `kreier/projects` directly from GitHub Pages.\n- Support safe public browsing and an interactive local sandbox mode without credentials.\n\n## Considered Options\n\n1. **Layered secret-backed auth model** combining:\n   - Build-time `sync-auth-config.yml` reading repository secrets (`ADMIN_USERNAME`, `ADMIN_PASSCODE` or `ADMIN_PASSWORD_HASH`, `AUTH_PROXY_URL`) and publishing only a salted PBKDF2-SHA256 verifier (210,000 iterations) in `data/auth-config.json`.\n   - Runtime **Fine-Grained GitHub PAT** (scoped strictly to `kreier/projects` Contents/Pull Requests/Actions) held in `sessionStorage`, or optionally encrypted in `localStorage` using Web Crypto AES-256-GCM derived from the user's passphrase.\n   - Optional **Serverless Auth Broker** (`broker/cloudflare-worker.js`) so deployments that want pure username/passcode login without pasting a PAT in the browser can keep the GitHub token exclusively inside Worker/repository secrets.\n   - **Sandbox Mode** persisting edits to `localStorage` for risk-free previews and diff inspection.\n2. **Embed a GitHub token encrypted in a public file** using a passphrase. Rejected because weak passphrases allow offline brute-force attacks against public ciphertext.\n3. **Hardcode a password or token in client JS.** Rejected immediately as critically insecure.\n\n## Decision Outcome\n\nChosen option: **Layered secret-backed auth model (Option 1)**, giving immediate zero-backend commits via Fine-Grained PAT, real repository-secret integration for the admin passcode verifier and identity allowlist, and a turnkey Cloudflare Worker broker template for fully secret-brokered commits.\n\n### Positive Consequences\n\n- Zero plaintext secrets ever enter Git history or GitHub Pages build outputs.\n- Fine-Grained PAT logins are validated live against `GET /user` and `GET /repos/kreier/projects` (checking `permissions.push === true` and matching `adminUsername` when configured).\n- Optional AES-256-GCM vault lets repeat users avoid re-pasting their PAT without storing it in plaintext.\n- Security boundary is explicit and honest: the client-side PBKDF2 passcode gate controls UI unlock, while GitHub API authorization enforces write permissions server-side.\n\n### Negative Consequences\n\n- Without deploying the optional auth broker, users must supply a Fine-Grained PAT for live commits.\n- Mitigated with clear in-app setup instructions, exact least-privilege token scopes, and one-click Sandbox Mode.\n\n## Links\n\n- `.github/workflows/sync-auth-config.yml`\n- `broker/cloudflare-worker.js`\n- `js/auth.js`\n- `data/auth-config.json`\n"
+    },
+    {
+      "id": "0001",
+      "slug": "0001-static-zero-build-github-pages-architecture",
+      "path": "docs/adr/0001-static-zero-build-github-pages-architecture.md",
+      "title": "Static Zero-Build GitHub Pages Architecture",
+      "status": "accepted",
+      "date": "2026-12-22",
+      "deciders": "kreier",
+      "projects": [
+        "projects-portal",
+        "status-api",
+        "portfolio-design-tokens"
+      ],
+      "supersedes": null,
+      "content": "# ADR-0001: Static Zero-Build GitHub Pages Architecture\n\n- **Status:** accepted\n- **Date:** 2026-12-22\n- **Deciders:** kreier\n- **Projects:** projects-portal, status-api, portfolio-design-tokens\n- **Supersedes:** none\n\n## Context and Problem Statement\n\nThe repository already deploys to GitHub Pages via `.github/workflows/pages.yml`, calling the reusable workflow `kreier/status-api/.github/workflows/legacy-pages-with-status.yml@main` with `source_path: '.'` and `use_jekyll: true`. We need a rich public statistics dashboard and interactive project management console without breaking that reusable deployment pipeline or introducing fragile build tooling.\n\n## Decision Drivers\n\n- Keep full compatibility with the existing reusable `pages.yml` workflow.\n- Ensure fast cold loads and zero third-party CDN runtime failures.\n- Make source files directly inspectable, editable, and committable by both humans and autonomous agents.\n- Support hosting at both `/projects/` (GitHub Pages project site) and `/` (local dev server).\n\n## Considered Options\n\n1. **Zero-build static SPA** using HTML5, CSS custom properties, native ES modules (`js/*.js`), inline SVG charts, and JSON data files (`data/*.json`) served directly from the repository root.\n2. **Bundled React/Vite/Next.js app** requiring a Node build step and replacing `pages.yml` with a custom artifact workflow.\n3. **Jekyll Liquid templates** rendering static HTML pages at build time without a client-side mutation UI.\n\n## Decision Outcome\n\nChosen option: **Zero-build static SPA**, because it runs seamlessly under the existing `legacy-pages-with-status.yml` workflow, uses strictly relative asset paths (`./js/`, `./data/`), has zero npm supply-chain surface, and allows immediate browser-side previews of edits prior to committing JSON/Markdown files back to Git.\n\n### Positive Consequences\n\n- Zero build time in GitHub Actions and no `node_modules` dependency drift.\n- Native SVG visualizations work offline and under strict CSP rules.\n- Python standard-library scripts (`scripts/*.py`) power CI validation, metrics generation, ADR indexing, and agentic audits with zero pip installs.\n- `_config.yml` cleanly excludes internal folders (`scripts/`, `schemas/`, `broker/`, `AGENTS.md`) from the published site while serving `data/`, `js/`, and `docs/`.\n\n### Negative Consequences\n\n- No TypeScript compiler check by default; mitigated with strict schema validation (`scripts/validate_data.py`), JSDoc typing comments, and Node syntax checks.\n- Client-side rendering depends on JavaScript; mitigated with semantic HTML structure and crisp loading/error states.\n\n## Links\n\n- `.github/workflows/pages.yml`\n- `_config.yml`\n- ADR-0003: Git as Database and Optimistic Concurrency\n"
+    }
+  ]
+}

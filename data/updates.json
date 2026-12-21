@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "updates": [
+    {
+      "id": "upd-20261222-001",
+      "projectId": "projects-portal",
+      "timestamp": "2026-12-22T00:15:00Z",
+      "author": "agent/bootstrap",
+      "type": "milestone",
+      "summary": "Initialized project management portal, schemas, ADRs 0001–0005, and agentic triage workflows."
+    },
+    {
+      "id": "upd-20261220-001",
+      "projectId": "agent-workflows",
+      "timestamp": "2026-12-20T18:30:00Z",
+      "author": "kreier",
+      "type": "planning",
+      "summary": "Defined deterministic audit rules and human-in-the-loop PR approval requirements in ADR-0004."
+    },
+    {
+      "id": "upd-20261219-001",
+      "projectId": "status-api",
+      "timestamp": "2026-12-19T14:20:00Z",
+      "author": "kreier",
+      "type": "progress",
+      "summary": "Verified legacy-pages-with-status reusable workflow integration for static root publishing."
+    },
+    {
+      "id": "upd-20261211-001",
+      "projectId": "open-curriculum",
+      "timestamp": "2026-12-11T09:45:00Z",
+      "author": "kreier",
+      "type": "progress",
+      "summary": "Completed outline for Module 3 covering agentic workflows and reviewable diffs."
+    },
+    {
+      "id": "upd-20261202-001",
+      "projectId": "portfolio-design-tokens",
+      "timestamp": "2026-12-02T16:10:00Z",
+      "author": "kreier",
+      "type": "status",
+      "summary": "Marked project completed after finalizing dark/light contrast tokens and responsive layout rules."
+    },
+    {
+      "id": "upd-20261114-001",
+      "projectId": "embedded-lab",
+      "timestamp": "2026-11-14T11:05:00Z",
+      "author": "kreier",
+      "type": "progress",
+      "summary": "Published MQTT-to-JSON bridge notes; calibration benchmark report still pending."
+    },
+    {
+      "id": "upd-20260928-001",
+      "projectId": "legacy-wiki-migration",
+      "timestamp": "2026-09-28T20:00:00Z",
+      "author": "kreier",
+      "type": "blocker",
+      "summary": "Paused conversion pending export cleanup from archived wiki host."
+    }
+  ]
+}

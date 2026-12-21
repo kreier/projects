@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects Control Plane — Portfolio, ADRs &amp; Agentic Triage</title>
+  <meta name="description" content="Public portfolio statistics, GitHub-Pages project management backend, Architecture Decision Records, and agentic triage." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="brand" id="brandHomeBtn" type="button" aria-label="Go to Overview">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <path d="M14 17.5h7M17.5 14v7"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>projects</strong>
+            <span class="brand-sub" id="repoBadge">kreier/projects</span>
+          </span>
+        </button>
+
+        <nav class="nav-tabs" role="tablist" aria-label="Primary navigation">
+          <button class="nav-tab active" data-tab="overview" role="tab" aria-selected="true" type="button">Overview</button>
+          <button class="nav-tab" data-tab="projects" role="tab" aria-selected="false" type="button">
+            Projects <span class="nav-count" id="navProjectsCount">0</span>
+          </button>
+          <button class="nav-tab" data-tab="adrs" role="tab" aria-selected="false" type="button">
+            ADRs <span class="nav-count" id="navAdrsCount">0</span>
+          </button>
+          <button class="nav-tab" data-tab="agent" role="tab" aria-selected="false" type="button">
+            Agent <span class="nav-count nav-count-warn" id="navAgentCount">0</span>
+          </button>
+          <button class="nav-tab" data-tab="activity" role="tab" aria-selected="false" type="button">Activity</button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <span class="session-pill" id="sessionPill" title="Current editing mode">Public Read-Only</span>
+        <button class="icon-btn" id="syncBtn" type="button" title="Refresh data from repository" aria-label="Refresh data">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" title="Repository &amp; Workflow Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="themeIcon">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button class="btn btn-primary btn-sm" id="authBtn" type="button">Sign In</button>
+      </div>
+    </header>
+
+    <!-- Staging Bar (visible when uncommitted edits exist) -->
+    <div class="staging-bar hidden" id="stagingBar" role="status" aria-live="polite">
+      <div class="staging-info">
+        <span class="pulse-dot"></span>
+        <strong id="stagingCount">0 pending changes</strong>
+        <span class="muted" id="stagingFiles"></span>
+      </div>
+      <div class="staging-actions">
+        <button class="btn btn-ghost btn-sm" id="viewDiffBtn" type="button">Inspect Diff</button>
+        <button class="btn btn-ghost btn-sm" id="discardBtn" type="button">Discard</button>
+        <button class="btn btn-secondary btn-sm" id="openPrBtn" type="button">Open PR</button>
+        <button class="btn btn-primary btn-sm" id="commitBtn" type="button">Commit to main</button>
+      </div>
+    </div>
+
+    <!-- Main View Container -->
+    <main class="main-content">
+      <div id="loadingBanner" class="banner banner-info">Loading portfolio data from repository…</div>
+      <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+      <!-- TAB: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active" role="tabpanel"></section>
+
+      <!-- TAB: PROJECTS -->
+      <section id="tab-projects" class="tab-panel" role="tabpanel"></section>
+
+      <!-- TAB: ADRS -->
+      <section id="tab-adrs" class="tab-panel" role="tabpanel"></section>
+
+      <!-- TAB: AGENT -->
+      <section id="tab-agent" class="tab-panel" role="tabpanel"></section>
+
+      <!-- TAB: ACTIVITY -->
+      <section id="tab-activity" class="tab-panel" role="tabpanel"></section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-left">
+        <span>Managed via Git commits, ADRs &amp; agentic triage</span>
+        <span class="sep">·</span>
+        <a href="./data/metrics.json" target="_blank" rel="noopener">metrics.json</a>
+        <span class="sep">·</span>
+        <a href="./data/projects.json" target="_blank" rel="noopener">projects.json</a>
+        <span class="sep">·</span>
+        <a href="./data/adrs.json" target="_blank" rel="noopener">adrs.json</a>
+      </div>
+      <div class="footer-right">
+        <span id="lastUpdatedLabel">Updated —</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Reusable Modal Shell -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="modalDialog">
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal</h2>
+        <button class="icon-btn" id="modalCloseBtn" type="button" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

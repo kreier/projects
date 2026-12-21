@@ -1,0 +1,16 @@
+title: Kreier Projects
+description: Public portfolio statistics, project management backend, ADRs, and agentic triage.
+exclude:
+  - scripts/
+  - schemas/
+  - broker/
+  - AGENTS.md
+  - README.md
+  - LICENSE
+include:
+  - .well-known
+  - data
+  - docs
+  - js
+markdown: kramdown
+highlighter: rouge

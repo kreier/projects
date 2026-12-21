@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "repo": {
+    "owner": "kreier",
+    "name": "projects",
+    "branch": "main"
+  },
+  "auth": {
+    "adminUsername": "kreier",
+    "mode": "pat-with-optional-secret-gate",
+    "passcodeConfigured": false,
+    "passcodeHash": null,
+    "passcodeSalt": null,
+    "iterations": 210000,
+    "proxyUrl": null,
+    "agentDispatchWorkflow": "agent-triage.yml",
+    "authSyncWorkflow": "sync-auth-config.yml"
+  },
+  "updatedAt": "2026-12-22T00:00:00Z"
+}
