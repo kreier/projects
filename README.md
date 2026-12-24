@@ -1,5 +1,8 @@
 # projects
 
+![GitHub License](https://img.shields.io/github/license/kreier/projects)
+![GitHub Release](https://img.shields.io/github/v/release/kreier/projects)
+
 Public portfolio statistics dashboard and GitHub-Pages-hosted project management console backed by Git commits, Architecture Decision Records (ADRs), and agentic triage.
 
 ## Highlights
