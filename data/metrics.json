@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T17:20:57Z",
+  "generatedAt": "2026-12-28T15:38:04Z",
   "totals": {
     "projects": 7,
     "public": 6,
@@ -23,7 +23,7 @@
     "remaining": 8,
     "completionRatePct": 65,
     "overdue": 2,
-    "dueSoon": 0
+    "dueSoon": 1
   },
   "operations": {
     "staleProjects": 2,
@@ -44,7 +44,7 @@
     }
   },
   "agent": {
-    "totalRuns": 2,
+    "totalRuns": 3,
     "pendingProposals": 8,
     "criticalProposals": 1
   },

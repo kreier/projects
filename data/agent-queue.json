@@ -1,7 +1,16 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-21T17:20:57Z",
+  "lastRunAt": "2026-12-28T15:38:04Z",
   "runs": [
+    {
+      "id": "run-20261228153804",
+      "agent": "deterministic-auditor-v1",
+      "trigger": "schedule",
+      "startedAt": "2026-12-28T15:38:04Z",
+      "status": "completed",
+      "summary": "Audited 7 projects and 5 ADRs. Active findings: 8.",
+      "findingsCount": 8
+    },
     {
       "id": "run-20261221172057",
       "agent": "deterministic-auditor-v1",
@@ -66,14 +75,14 @@
       "type": "status-update",
       "severity": "warning",
       "title": "Refresh stale project: Embedded & Microcontroller Lab",
-      "rationale": "Last updated 37 days ago (threshold: 30 days). Consider posting a progress update or pausing.",
+      "rationale": "Last updated 44 days ago (threshold: 30 days). Consider posting a progress update or pausing.",
       "suggestedAction": {
         "kind": "update-project",
         "projectId": "embedded-lab",
         "patch": {
           "status": "active"
         },
-        "note": "Reviewed by agent audit after 37 days without updates."
+        "note": "Reviewed by agent audit after 44 days without updates."
       },
       "status": "pending",
       "createdAt": "2026-12-21T17:20:57Z",
@@ -146,14 +155,14 @@
       "type": "status-update",
       "severity": "info",
       "title": "Refresh stale project: Legacy Notes & Wiki Migration",
-      "rationale": "Last updated 84 days ago (threshold: 30 days). Consider posting a progress update or pausing.",
+      "rationale": "Last updated 91 days ago (threshold: 30 days). Consider posting a progress update or pausing.",
       "suggestedAction": {
         "kind": "update-project",
         "projectId": "legacy-wiki-migration",
         "patch": {
           "status": "paused"
         },
-        "note": "Reviewed by agent audit after 84 days without updates."
+        "note": "Reviewed by agent audit after 91 days without updates."
       },
       "status": "pending",
       "createdAt": "2026-12-21T17:20:57Z",
